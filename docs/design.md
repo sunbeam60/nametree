@@ -45,7 +45,7 @@ Each name's **key** is a u64 built from a caller-supplied `NameHasher` (keyed Si
 | 3 to 0  | Collision counter, 1 to 15                              |
 
 - Keys are unique within a directory, and sort order is the key alone.
-- Names sharing a 59-bit prefix form a **run** and get distinct counters (the lowest unused, almost always 1). A 16th name in one run fails with `CollisionOverflow` - about 10⁻¹⁸⁴ for a million-entry directory, so in practice only a broken hasher hits it.
+- Names sharing a 59-bit prefix form a **run** and get distinct counters (the lowest unused, almost always 1). A 16th name in one run fails with `CollisionOverflow` - the risk of hitting a 16th collision in a directory of one million entries is roughly  10⁻¹⁸⁴. How small is that risk? Using a strong hashing function and a strong random seed, if every atom in the universe produced a million entry directory every second since the big bang you'd still need 2x10^86 universes to produce one collision overflow condition, on average; that's more than 2 million universes for each atom in our universe.
 - **Collision rule** - a run is never split across two leaves, so a lookup never crosses a page edge.
 - Key 0 never occurs (counters start at 1), so 0 is free to mean "start of directory" as a readdir cookie.
 
